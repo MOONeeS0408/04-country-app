@@ -1,0 +1,11 @@
+@if (countryResourse.isLoading()) {
+  <h1 class="text-2xl">Cargando...</h1>
+}
+
+@if (countryResourse.error()) {
+  <app-not-found />
+}
+
+@if (countryResourse.hasValue()) {
+  <country-information [country]="countryResourse.value()!" />
+}
